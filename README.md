@@ -23,8 +23,8 @@
 ## Browser Output Example
 ## Query 1
 
-<img src="assets/query1A.png" alt="Query 1" width="500" />
-<img src="assets/query1B.png" alt="Query 3" width="500" />
+<img src="assets/query1A.png" alt="Query 1A" width="500" />
+<img src="assets/query1B.png" alt="Query 1B" width="500" />
 [Back to Top](#single-query)
 
 ## Query 2
@@ -34,8 +34,8 @@
 
 ## Query 3
 
-<img src="assets/query3A.png" alt="Query 3" width="500" />
-<img src="assets/query3B.png" alt="Query 3" width="500" />
+<img src="assets/query3A.png" alt="Query 3A" width="500" />
+<img src="assets/query3B.png" alt="Query 3B" width="500" />
 [Back to Top](#single-query)
 
 
