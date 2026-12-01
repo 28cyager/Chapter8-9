@@ -14,13 +14,23 @@ Query 1.A: First get the following query working that will generate a new userid
 Query 1.B: Generate a new company email for all customers, by using the previous query as a subquery in your FROM clause,
 that returns all the data from the subquery using the wildcard character, plus generating the new email based on the userid followed by @sakila.org 
 **********************************************************************************************************************************/
+SELECT customer_id, first_name, last_name,
+CONCAT(LEFT(LOWER(first_name), 2), "_", LEFT(LOWER(last_name), 5), customer_id) AS userid
+FROM customer;
 
+SELECT *, CONCAT(userid, "@sakila.org")
+FROM (
+	SELECT customer_id, first_name, last_name,
+	CONCAT(LEFT(LOWER(first_name), 2), "_", LEFT(LOWER(last_name), 5), customer_id) AS userid
+	FROM customer
+) t;
 
 /**********************************************************************************************************************************
 Christian Yager
 Query 2: Write a query the displays the following rental information sorted by the rental date. Required functions: QUARTER, WEEK, TIME_FORMAT.
 **********************************************************************************************************************************/
-
+SELECT rental_date, QUARTER(rental_date) AS rental_quarter, WEEK(rental_date) AS rental_week, TIME_FORMAT(rental_date, '%h:%i %p') AS rental_time
+FROM rental;
 
 /**********************************************************************************************************************************
 Christian Yager
