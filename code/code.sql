@@ -57,3 +57,27 @@ ELSE due_date
 Also, my outer base query is using:
 WHERE due_date_dow IN (1, 7)
 **********************************************************************************************************************************/
+SELECT r.rental_id, r.customer_id, r.rental_date, f.rental_duration,
+	DATE_ADD(r.rental_date, INTERVAL f.rental_duration DAY) AS due_date,
+	DAYOFWEEK(DATE_ADD(r.rental_date, INTERVAL f.rental_duration DAY)) AS due_date_dow
+FROM rental r 
+	JOIN inventory i ON i.inventory_id = r.inventory_id
+	JOIN film f ON f.film_id = i.film_id
+WHERE r.return_date IS NULL;
+
+SELECT *,
+	CASE due_date
+		WHEN 1 THEN DATE_ADD(due_date, INTERVAL 1 DAY)
+        WHEN 7 THEN DATE_ADD(due_date, INTERVAL 2 DAY)
+        ELSE due_date
+	END AS new_due_date
+FROM (
+	SELECT r.rental_id, r.customer_id, r.rental_date, f.rental_duration,
+		DATE_ADD(r.rental_date, INTERVAL f.rental_duration DAY) AS due_date,
+		DAYOFWEEK(DATE_ADD(r.rental_date, INTERVAL f.rental_duration DAY)) AS due_date_dow
+	FROM rental r 
+		JOIN inventory i ON i.inventory_id = r.inventory_id
+		JOIN film f ON f.film_id = i.film_id
+	WHERE r.return_date IS NULL
+) t
+WHERE due_date_dow IN (1,7)
