@@ -30,19 +30,14 @@ date adding, cases, and how to manipulate time in MySQL
 
 <img src="assets/query1A.png" alt="Query 1A" width="500" />
 <img src="assets/query1B.png" alt="Query 1B" width="500" />
-[Back to Top](#chapter8-9)
 
 ## Query 2
 
 <img src="assets/query2.png" alt="Query 2" width="500" />
-[Back to Top](#chapter8-9)
 
 ## Query 3
 
 <img src="assets/query3A.png" alt="Query 3A" width="500" />
 <img src="assets/query3B.png" alt="Query 3B" width="500" />
-[Back to Top](#chapter8-9)
-
-
 
 [Back to Top](#chapter8-9)
